@@ -1,5 +1,10 @@
 # Dependencies
 node_modules/
+vendor/
+composer.lock
+
+# Composer-generated web root
+public/
 
 # IDE settings
 .idea/
@@ -7,4 +12,3 @@ node_modules/
 
 # macOS
 .DS_Store
-
