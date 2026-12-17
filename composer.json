@@ -38,8 +38,18 @@
         "clesson-de/silverstripe-codeguard": "^0.0.3",
         "phpunit/phpunit": "^11",
         "silverstripe/sqlite3": "^4",
-        "silverstripe/htmleditor-tinymce": "^1"
+        "silverstripe/htmleditor-tinymce": "^1",
+        "clesson-de/silverstripe-json-ld": "^0.1"
     },
+    "suggest": {
+        "clesson-de/silverstripe-json-ld": "Adds schema.org JSON-LD (Place with PostalAddress and GeoCoordinates) for the addresses of map elements."
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/clesson-de/silverstripe-json-ld"
+        }
+    ],
     "config": {
         "allow-plugins": {
             "composer/installers": true,

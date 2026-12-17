@@ -18,6 +18,7 @@ Geocoding, reverse geocoding and routing for Silverstripe CMS 6.1, backed by **O
   controls. Wide desktop views show two columns with a 20px gap; smaller views
   stack cards vertically. Admin styles are compiled with `npm run build:css`.
 - **Custom `DBGeoCoordinate` composite field** — store latitude + longitude in a single `$db` declaration
+- **Structured data** — optional schema.org `Place` nodes for map elements via [clesson-de/silverstripe-json-ld](https://github.com/clesson-de/silverstripe-json-ld)
 - **Rate limiting** — configurable per-service delay between API requests (required by Nominatim's usage policy)
 
 ---
@@ -134,6 +135,16 @@ When editing an Address record in the CMS, you'll see an interactive map that di
 - **Double-click** — double-click anywhere on the map to place or move the marker.
 - **Single-click** — single-clicks allow you to pan the map without accidentally moving the marker.
 - **Service** — the map provider (Google Maps or OpenStreetMap) is determined by the **Map display service** setting in SiteConfig → Geocoding.
+
+### Structured data (JSON-LD)
+
+If [clesson-de/silverstripe-json-ld](https://github.com/clesson-de/silverstripe-json-ld) is installed, map elements add schema.org nodes to the JSON-LD block of the page. Nothing else needs to be configured. Without that module the extension is not registered.
+
+| Element | Node |
+|---|---|
+| Map | One `Place` per address shown as a marker (entry active, marker shown): `name` (address label), `address` as `PostalAddress` (street with both address lines, postal code, city, region, ISO country code), `geo` as `GeoCoordinates` if the address is geocoded |
+
+Only filled fields are output; an address without any data adds nothing. Each node has the `@id` `<page URL>#place-<address ID>`, so the same address on several map elements of a page results in one node. To change or remove a node, add an extension with `updateJsonLd(array &$nodes, JsonLdContext $context)` to `ElementMapView`; it runs after the module's own extension.
 
 ---
 
@@ -427,7 +438,7 @@ if ($result !== null) {
 
 ### Tests
 
-Standalone in the module directory (in-memory SQLite):
+Standalone in the module directory (in-memory SQLite, JSON-LD module as dev dependency):
 
 ```bash
 composer install

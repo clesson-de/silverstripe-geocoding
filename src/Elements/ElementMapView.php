@@ -18,6 +18,7 @@ use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\NumericField;
+use SilverStripe\ORM\DataList;
 use SilverStripe\ORM\HasManyList;
 use SilverStripe\SiteConfig\SiteConfig;
 use SilverStripe\View\Requirements;
@@ -293,6 +294,18 @@ class ElementMapView extends BaseElement
     }
 
     /**
+     * Returns the active address entries that are shown as markers, in sort order.
+     *
+     * @return DataList<ElementMapViewAddress>
+     */
+    public function getVisibleMapAddresses(): DataList
+    {
+        return $this->MapAddresses()
+            ->filter(['Active' => true, 'ShowMarker' => true])
+            ->sort('"Sort" ASC');
+    }
+
+    /**
      * Returns all map markers as a JSON-encoded string.
      *
      * Only addresses with valid geo coordinates are included.
@@ -303,12 +316,8 @@ class ElementMapView extends BaseElement
     {
         $markers = [];
 
-        foreach ($this->MapAddresses()->sort('"Sort" ASC') as $entry) {
+        foreach ($this->getVisibleMapAddresses() as $entry) {
             /** @var ElementMapViewAddress $entry */
-            if (!$entry->Active || !$entry->ShowMarker) {
-                continue;
-            }
-
             $address = $entry->Address();
 
             if (!$address || !$address->exists()) {
