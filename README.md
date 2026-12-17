@@ -425,6 +425,23 @@ if ($result !== null) {
 
 ---
 
+### Tests
+
+Standalone in the module directory (in-memory SQLite):
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
+Or from the consuming Silverstripe application's root:
+
+```bash
+vendor/bin/phpunit --bootstrap vendor/silverstripe/framework/tests/bootstrap.php vendor/clesson-de/silverstripe-geocoding/tests
+```
+
+---
+
 ## License
 
 BSD 3-Clause License — see [LICENSE](LICENSE).
