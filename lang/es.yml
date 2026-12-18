@@ -1,0 +1,156 @@
+es:
+  Clesson\Silverstripe\Geocoding\Common:
+    ID: 'ID'
+    CREATED: 'Creado'
+    LAST_EDITED: 'Última modificación'
+
+  Clesson\Silverstripe\Geocoding\Models\Address:
+    PLURALNAME: 'Direcciones'
+    SINGULARNAME: 'Dirección'
+    NAME: 'Denominación'
+    ADDRESS_LINE_1: 'Línea de dirección 1'
+    ADDRESS_LINE_2: 'Línea de dirección 2'
+    CITY: 'Ciudad'
+    POSTAL_CODE: 'Código postal'
+    REGION: 'Región'
+    COUNTRY_CODE: 'País'
+    SUMMARY: 'Dirección completa'
+    GEO_COORDINATES: 'Coordenadas geográficas'
+    LATITUDE: 'Latitud'
+    LONGITUDE: 'Longitud'
+
+  Clesson\Silverstripe\Geocoding\Models\AddressType:
+    PLURALNAME: 'Tipos de dirección'
+    SINGULARNAME: 'Tipo de dirección'
+    NAME: 'Nombre'
+    UKEY: 'Clave única'
+    ADDRESSES: 'Direcciones asignadas'
+
+  Clesson\Silverstripe\Geocoding\Extensions\GeocodingConfig:
+    GEOCODING_TAB: 'Geocodificación'
+    MAP_DISPLAY_SERVICE: 'Servicio de visualización de mapas'
+    MAP_DISPLAY_SERVICE_EMPTY: '-- Seleccionar un servicio --'
+    MAP_DISPLAY_SERVICE_DESCRIPTION: 'Elija qué proveedor de geocodificación debe mostrar los mapas interactivos (p. ej., en el CMS).'
+    GEOCODE_SERVICES: 'Servicios de geocodificación'
+    REVERSE_GEOCODE_SERVICES: 'Servicios de geocodificación inversa'
+    ROUTE_SERVICES: 'Servicios de rutas'
+    GEOCODE_SERVICES_HEADER: 'Geocodificación (dirección → coordenadas)'
+    REVERSE_GEOCODE_SERVICES_HEADER: 'Geocodificación inversa (coordenadas → dirección)'
+    ROUTE_SERVICES_HEADER: 'Rutas (cálculo de rutas)'
+    GEOCODE_SERVICES_DESCRIPTION: 'Convierte direcciones postales en coordenadas geográficas (latitud/longitud). Los servicios se procesan por orden (arrastre para reordenar) — se utiliza el primero con cuota disponible.'
+    REVERSE_GEOCODE_SERVICES_DESCRIPTION: 'Obtiene direcciones legibles a partir de coordenadas geográficas (latitud/longitud). Los servicios se procesan por orden (arrastre para reordenar) — se utiliza el primero con cuota disponible.'
+    ROUTE_SERVICES_DESCRIPTION: 'Calcula rutas, distancias y tiempos de viaje entre ubicaciones. Los servicios se procesan por orden (arrastre para reordenar) — se utiliza el primero con cuota disponible.'
+
+  Clesson\Silverstripe\Geocoding\Forms\GeoCoordinateField:
+    LATITUDE: 'Latitud'
+    LONGITUDE: 'Longitud'
+
+  Clesson\Silverstripe\Geocoding\Forms\MapField:
+    REMOVE_MARKER: 'Eliminar marcador'
+    FULLSCREEN: 'Pantalla completa'
+    EXIT_FULLSCREEN: 'Salir de pantalla completa'
+    LAYER: 'Capa del mapa'
+
+  Clesson\Silverstripe\Geocoding\Forms\AddressField:
+    SEARCH_PLACEHOLDER: 'Buscar dirección…'
+    CHANGE: 'Seleccionar dirección'
+    CLEAR: 'Eliminar dirección'
+    ACCEPT: 'Aplicar'
+    CANCEL: 'Cancelar'
+    MAP_HINT: 'Haga doble clic en el mapa para colocar un marcador y, a continuación, haga clic en «Aplicar».'
+    NO_PROVIDER: 'No hay ningún proveedor de mapas configurado.'
+    ADDRESS_LOCKED: 'Dirección seleccionada'
+
+  Clesson\Silverstripe\Geocoding\Models\GeocodingService:
+    SINGULARNAME: 'Servicio de geocodificación'
+    PLURALNAME: 'Servicios de geocodificación'
+    NAME: 'Nombre'
+    ACTIVE: 'Activo'
+    SORT: 'Orden'
+    SERVICE_TYPE: 'Tipo de servicio'
+    GEOCODE_PRIORITY: 'Prioridad de geocodificación'
+    REVERSE_GEOCODE_PRIORITY: 'Prioridad de geocodificación inversa'
+    ROUTE_PRIORITY: 'Prioridad de cálculo de rutas'
+    GEOCODE_PRIORITY_DESCRIPTION: 'Los valores más altos indican mayor prioridad. Los servicios con la misma prioridad se ordenan por nombre.'
+    GEOCODE_QUOTA: 'Cuota de geocodificación (por día)'
+    REVERSE_GEOCODE_QUOTA: 'Cuota de geocodificación inversa (por día)'
+    ROUTE_QUOTA: 'Cuota de cálculo de rutas (por día)'
+    QUOTA_DESCRIPTION: 'Número máximo de llamadas por día natural. 0 significa ilimitado.'
+    GEOCODE_QUOTA_USAGE: 'Geocodificación (uso)'
+    REVERSE_GEOCODE_QUOTA_USAGE: 'Geocodificación inversa (uso)'
+    ROUTE_QUOTA_USAGE: 'Cálculo de rutas (uso)'
+    TEST_CONNECTION: 'Probar conexión'
+    TEST_NOT_IMPLEMENTED: 'La prueba de conexión no está disponible para este tipo de servicio.'
+
+  Clesson\Silverstripe\Geocoding\Models\GoogleService:
+    SINGULARNAME: 'Servicio de Google'
+    PLURALNAME: 'Servicios de Google'
+    API_KEY: 'Clave de API'
+    API_KEY_DESCRIPTION: 'Su clave de API de Google Maps. Geocoding API y Directions API deben estar habilitadas.'
+    API_KEY_STORED: 'Ya hay una clave guardada. Deje este campo vacío para conservar la clave existente.'
+    TEST_NO_KEY: 'No hay ninguna clave de API configurada.'
+    TEST_SUCCESS: 'La clave de API es válida. Conexión correcta.'
+    TEST_DENIED: 'Solicitud rechazada por Google: {error}'
+    TEST_FAILED: 'Estado inesperado de la API: {status}'
+    TEST_ERROR: 'Error de conexión: {error}'
+
+  Clesson\Silverstripe\Geocoding\Models\OpenStreetMapService:
+    SINGULARNAME: 'Servicio de OpenStreetMap'
+    PLURALNAME: 'Servicios de OpenStreetMap'
+    BASE_URL: 'URL base de Nominatim'
+    BASE_URL_DESCRIPTION: 'Déjelo vacío para utilizar la instancia pública de Nominatim (https://nominatim.openstreetmap.org).'
+    OSRM_BASE_URL: 'URL base de OSRM'
+    OSRM_BASE_URL_DESCRIPTION: 'Déjelo vacío para utilizar la instancia pública de OSRM (https://router.project-osrm.org).'
+    RATE_LIMIT_MS: 'Límite de frecuencia (ms)'
+    RATE_LIMIT_MS_DESCRIPTION: 'Tiempo mínimo de espera entre dos solicitudes en milisegundos. Recomendado: 1100 para la instancia pública de Nominatim.'
+    TEST_SUCCESS: 'Nominatim está accesible. Conexión correcta.'
+    TEST_FAILED: 'Respuesta inesperada (HTTP {code}).'
+    TEST_ERROR: 'Error de conexión: {error}'
+
+  Clesson\Silverstripe\Geocoding\Models\SiteConfigGeocodeService:
+    SINGULARNAME: 'Asignación de servicio de geocodificación'
+    PLURALNAME: 'Asignaciones de servicios de geocodificación'
+    QUOTA: 'Cuota (llamadas por día)'
+    SORT: 'Prioridad'
+    GEOCODING_SERVICE: 'Servicio'
+
+  Clesson\Silverstripe\Geocoding\Models\SiteConfigReverseGeocodeService:
+    SINGULARNAME: 'Asignación de servicio de geocodificación inversa'
+    PLURALNAME: 'Asignaciones de servicios de geocodificación inversa'
+    QUOTA: 'Cuota (llamadas por día)'
+    SORT: 'Prioridad'
+    GEOCODING_SERVICE: 'Servicio'
+
+  Clesson\Silverstripe\Geocoding\Models\SiteConfigRouteService:
+    SINGULARNAME: 'Asignación de servicio de rutas'
+    PLURALNAME: 'Asignaciones de servicios de rutas'
+    QUOTA: 'Cuota (llamadas por día)'
+    SORT: 'Prioridad'
+    GEOCODING_SERVICE: 'Servicio'
+
+  Clesson\Silverstripe\Geocoding\Elements\ElementMapView:
+    TYPE: 'Mapa'
+    ZOOM: 'Nivel de zoom'
+    ZOOM_DESCRIPTION: '0 = ajustar automáticamente para mostrar todos los marcadores'
+    ZOOM_AUTO: 'automático'
+    MAP_HEIGHT: 'Altura del mapa (px)'
+    MAP_HEIGHT_DESCRIPTION: 'Altura del mapa en píxeles, p. ej., 400'
+    MAP_ADDRESSES: 'Direcciones'
+    CENTER_ADDRESS: 'Centro del mapa'
+    CENTER_ADDRESS_EMPTY: 'Centrar automáticamente (mostrar todos los marcadores)'
+    TAB_ADDRESSES: 'Direcciones'
+    SUMMARY: '%d dirección(es), zoom: %s'
+    SHOW_ZOOM_CONTROL: 'Mostrar controles de zoom'
+    SHOW_FULLSCREEN_CONTROL: 'Mostrar control de pantalla completa'
+    SHOW_SCALE_CONTROL: 'Mostrar escala'
+
+  Clesson\Silverstripe\Geocoding\Models\ElementMapViewAddress:
+    SINGULARNAME: 'Dirección del mapa'
+    PLURALNAME: 'Direcciones del mapa'
+    INFO_WINDOW_TEXT: 'Texto de la ventana informativa'
+    ACTIVE: 'Activo'
+    SHOW_MARKER: 'Mostrar marcador'
+    SORT: 'Orden'
+    ADDRESS: 'Dirección'
+    MARKER_IMAGE: 'Imagen del marcador'
+    ADD_ADDRESS: 'Añadir dirección'

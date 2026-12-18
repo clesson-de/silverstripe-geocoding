@@ -1,0 +1,156 @@
+nl:
+  Clesson\Silverstripe\Geocoding\Common:
+    ID: 'ID'
+    CREATED: 'Aangemaakt'
+    LAST_EDITED: 'Laatst gewijzigd'
+
+  Clesson\Silverstripe\Geocoding\Models\Address:
+    PLURALNAME: 'Adressen'
+    SINGULARNAME: 'Adres'
+    NAME: 'Omschrijving'
+    ADDRESS_LINE_1: 'Adresregel 1'
+    ADDRESS_LINE_2: 'Adresregel 2'
+    CITY: 'Plaats'
+    POSTAL_CODE: 'Postcode'
+    REGION: 'Regio'
+    COUNTRY_CODE: 'Land'
+    SUMMARY: 'Volledig adres'
+    GEO_COORDINATES: 'Geocoördinaten'
+    LATITUDE: 'Breedtegraad'
+    LONGITUDE: 'Lengtegraad'
+
+  Clesson\Silverstripe\Geocoding\Models\AddressType:
+    PLURALNAME: 'Adrestypen'
+    SINGULARNAME: 'Adrestype'
+    NAME: 'Naam'
+    UKEY: 'Unieke sleutel'
+    ADDRESSES: 'Toegewezen adressen'
+
+  Clesson\Silverstripe\Geocoding\Extensions\GeocodingConfig:
+    GEOCODING_TAB: 'Geocodering'
+    MAP_DISPLAY_SERVICE: 'Dienst voor kaartweergave'
+    MAP_DISPLAY_SERVICE_EMPTY: '-- Selecteer een dienst --'
+    MAP_DISPLAY_SERVICE_DESCRIPTION: 'Kies welke geocoderingsdienst interactieve kaarten moet weergeven (bijv. in het CMS).'
+    GEOCODE_SERVICES: 'Geocoderingsdiensten'
+    REVERSE_GEOCODE_SERVICES: 'Diensten voor omgekeerde geocodering'
+    ROUTE_SERVICES: 'Routediensten'
+    GEOCODE_SERVICES_HEADER: 'Geocodering (adres → coördinaten)'
+    REVERSE_GEOCODE_SERVICES_HEADER: 'Omgekeerde geocodering (coördinaten → adres)'
+    ROUTE_SERVICES_HEADER: 'Routes (routes berekenen)'
+    GEOCODE_SERVICES_DESCRIPTION: 'Zet adressen om in geografische coördinaten (breedte-/lengtegraad). Diensten worden op volgorde verwerkt (sleep om te sorteren) — de eerste met beschikbaar quotum wordt gebruikt.'
+    REVERSE_GEOCODE_SERVICES_DESCRIPTION: 'Zet geografische coördinaten (breedte-/lengtegraad) om in leesbare adressen. Diensten worden op volgorde verwerkt (sleep om te sorteren) — de eerste met beschikbaar quotum wordt gebruikt.'
+    ROUTE_SERVICES_DESCRIPTION: 'Berekent routes, afstanden en reistijden tussen locaties. Diensten worden op volgorde verwerkt (sleep om te sorteren) — de eerste met beschikbaar quotum wordt gebruikt.'
+
+  Clesson\Silverstripe\Geocoding\Forms\GeoCoordinateField:
+    LATITUDE: 'Breedtegraad'
+    LONGITUDE: 'Lengtegraad'
+
+  Clesson\Silverstripe\Geocoding\Forms\MapField:
+    REMOVE_MARKER: 'Markering verwijderen'
+    FULLSCREEN: 'Volledig scherm'
+    EXIT_FULLSCREEN: 'Volledig scherm sluiten'
+    LAYER: 'Kaartlaag'
+
+  Clesson\Silverstripe\Geocoding\Forms\AddressField:
+    SEARCH_PLACEHOLDER: 'Adres zoeken…'
+    CHANGE: 'Adres selecteren'
+    CLEAR: 'Adres verwijderen'
+    ACCEPT: 'Toepassen'
+    CANCEL: 'Annuleren'
+    MAP_HINT: 'Dubbelklik op de kaart om een markering te plaatsen en klik daarna op ‘Toepassen’.'
+    NO_PROVIDER: 'Geen kaartaanbieder geconfigureerd.'
+    ADDRESS_LOCKED: 'Adres geselecteerd'
+
+  Clesson\Silverstripe\Geocoding\Models\GeocodingService:
+    SINGULARNAME: 'Geocoderingsdienst'
+    PLURALNAME: 'Geocoderingsdiensten'
+    NAME: 'Naam'
+    ACTIVE: 'Actief'
+    SORT: 'Sorteervolgorde'
+    SERVICE_TYPE: 'Type dienst'
+    GEOCODE_PRIORITY: 'Prioriteit geocodering'
+    REVERSE_GEOCODE_PRIORITY: 'Prioriteit omgekeerde geocodering'
+    ROUTE_PRIORITY: 'Prioriteit routeberekening'
+    GEOCODE_PRIORITY_DESCRIPTION: 'Hogere waarden betekenen een hogere prioriteit. Diensten met gelijke prioriteit worden op naam gesorteerd.'
+    GEOCODE_QUOTA: 'Quotum geocodering (per dag)'
+    REVERSE_GEOCODE_QUOTA: 'Quotum omgekeerde geocodering (per dag)'
+    ROUTE_QUOTA: 'Quotum routeberekening (per dag)'
+    QUOTA_DESCRIPTION: 'Maximaal aantal aanroepen per kalenderdag. 0 betekent onbeperkt.'
+    GEOCODE_QUOTA_USAGE: 'Geocodering (verbruik)'
+    REVERSE_GEOCODE_QUOTA_USAGE: 'Omgekeerde geocodering (verbruik)'
+    ROUTE_QUOTA_USAGE: 'Routeberekening (verbruik)'
+    TEST_CONNECTION: 'Verbinding testen'
+    TEST_NOT_IMPLEMENTED: 'De verbindingstest is niet beschikbaar voor dit type dienst.'
+
+  Clesson\Silverstripe\Geocoding\Models\GoogleService:
+    SINGULARNAME: 'Google-dienst'
+    PLURALNAME: 'Google-diensten'
+    API_KEY: 'API-sleutel'
+    API_KEY_DESCRIPTION: 'Uw Google Maps-API-sleutel. De Geocoding API en de Directions API moeten zijn ingeschakeld.'
+    API_KEY_STORED: 'Er is al een sleutel opgeslagen. Laat dit veld leeg om de bestaande sleutel te behouden.'
+    TEST_NO_KEY: 'Geen API-sleutel geconfigureerd.'
+    TEST_SUCCESS: 'API-sleutel is geldig. Verbinding geslaagd.'
+    TEST_DENIED: 'Aanvraag geweigerd door Google: {error}'
+    TEST_FAILED: 'Onverwachte API-status: {status}'
+    TEST_ERROR: 'Verbindingsfout: {error}'
+
+  Clesson\Silverstripe\Geocoding\Models\OpenStreetMapService:
+    SINGULARNAME: 'OpenStreetMap-dienst'
+    PLURALNAME: 'OpenStreetMap-diensten'
+    BASE_URL: 'Basis-URL van Nominatim'
+    BASE_URL_DESCRIPTION: 'Laat leeg om de openbare Nominatim-instantie te gebruiken (https://nominatim.openstreetmap.org).'
+    OSRM_BASE_URL: 'Basis-URL van OSRM'
+    OSRM_BASE_URL_DESCRIPTION: 'Laat leeg om de openbare OSRM-instantie te gebruiken (https://router.project-osrm.org).'
+    RATE_LIMIT_MS: 'Snelheidslimiet (ms)'
+    RATE_LIMIT_MS_DESCRIPTION: 'Minimale wachttijd tussen twee aanvragen in milliseconden. Aanbevolen: 1100 voor de openbare Nominatim-instantie.'
+    TEST_SUCCESS: 'Nominatim is bereikbaar. Verbinding geslaagd.'
+    TEST_FAILED: 'Onverwacht antwoord (HTTP {code}).'
+    TEST_ERROR: 'Verbindingsfout: {error}'
+
+  Clesson\Silverstripe\Geocoding\Models\SiteConfigGeocodeService:
+    SINGULARNAME: 'Toewijzing geocoderingsdienst'
+    PLURALNAME: 'Toewijzingen geocoderingsdiensten'
+    QUOTA: 'Quotum (aanroepen per dag)'
+    SORT: 'Prioriteit'
+    GEOCODING_SERVICE: 'Dienst'
+
+  Clesson\Silverstripe\Geocoding\Models\SiteConfigReverseGeocodeService:
+    SINGULARNAME: 'Toewijzing dienst voor omgekeerde geocodering'
+    PLURALNAME: 'Toewijzingen diensten voor omgekeerde geocodering'
+    QUOTA: 'Quotum (aanroepen per dag)'
+    SORT: 'Prioriteit'
+    GEOCODING_SERVICE: 'Dienst'
+
+  Clesson\Silverstripe\Geocoding\Models\SiteConfigRouteService:
+    SINGULARNAME: 'Toewijzing routedienst'
+    PLURALNAME: 'Toewijzingen routediensten'
+    QUOTA: 'Quotum (aanroepen per dag)'
+    SORT: 'Prioriteit'
+    GEOCODING_SERVICE: 'Dienst'
+
+  Clesson\Silverstripe\Geocoding\Elements\ElementMapView:
+    TYPE: 'Kaart'
+    ZOOM: 'Zoomniveau'
+    ZOOM_DESCRIPTION: '0 = automatisch alle markeringen in beeld brengen'
+    ZOOM_AUTO: 'automatisch'
+    MAP_HEIGHT: 'Kaarthoogte (px)'
+    MAP_HEIGHT_DESCRIPTION: 'Hoogte van de kaart in pixels, bijv. 400'
+    MAP_ADDRESSES: 'Adressen'
+    CENTER_ADDRESS: 'Middelpunt van de kaart'
+    CENTER_ADDRESS_EMPTY: 'Automatisch centreren (alle markeringen in beeld)'
+    TAB_ADDRESSES: 'Adressen'
+    SUMMARY: '%d adres(sen), zoom: %s'
+    SHOW_ZOOM_CONTROL: 'Zoomknoppen tonen'
+    SHOW_FULLSCREEN_CONTROL: 'Knop voor volledig scherm tonen'
+    SHOW_SCALE_CONTROL: 'Schaalbalk tonen'
+
+  Clesson\Silverstripe\Geocoding\Models\ElementMapViewAddress:
+    SINGULARNAME: 'Kaartadres'
+    PLURALNAME: 'Kaartadressen'
+    INFO_WINDOW_TEXT: 'Tekst in infovenster'
+    ACTIVE: 'Actief'
+    SHOW_MARKER: 'Markering tonen'
+    SORT: 'Sorteervolgorde'
+    ADDRESS: 'Adres'
+    MARKER_IMAGE: 'Afbeelding van markering'
+    ADD_ADDRESS: 'Adres toevoegen'

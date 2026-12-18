@@ -8,6 +8,7 @@ use Clesson\Silverstripe\Geocoding\ORM\DBGeoCoordinate;
 use SilverStripe\Forms\FormField;
 use SilverStripe\Forms\NumericField;
 use SilverStripe\ORM\DataObjectInterface;
+use SilverStripe\ORM\FieldType\DBHTMLText;
 
 /**
  * A form field for editing a DBGeoCoordinate composite field.
@@ -250,9 +251,9 @@ class GeoCoordinateField extends FormField
      * Delegates rendering to the two child fields via SmallFieldHolder.
      *
      * @param array $properties
-     * @return \SilverStripe\ORM\FieldType\DBHTMLText
+     * @return DBHTMLText
      */
-    public function Field($properties = [])
+    public function Field($properties = []): DBHTMLText
     {
         return $this->renderWith(
             $this->getTemplates(),

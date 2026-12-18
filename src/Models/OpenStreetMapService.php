@@ -43,8 +43,8 @@ class OpenStreetMapService extends GeocodingService
      * @inheritdoc
      */
     private static array $db = [
-        'BaseUrl'     => 'Varchar',
-        'OsrmBaseUrl' => 'Varchar',
+        'BaseUrl'     => 'Varchar(255)',
+        'OsrmBaseUrl' => 'Varchar(255)',
         'RateLimitMs' => 'Int',
     ];
 

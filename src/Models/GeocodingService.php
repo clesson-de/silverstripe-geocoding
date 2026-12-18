@@ -53,7 +53,7 @@ class GeocodingService extends DataObject
      * @inheritdoc
      */
     private static array $db = [
-        'Name'   => 'Varchar',
+        'Name'   => 'Varchar(255)',
         'Active' => 'Boolean',
     ];
 

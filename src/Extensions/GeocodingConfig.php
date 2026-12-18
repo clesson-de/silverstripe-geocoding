@@ -63,6 +63,11 @@ class GeocodingConfig extends Extension
         ],
     ];
 
+    /**
+     * Adds translated labels for the relations of this extension.
+     *
+     * @param array $labels
+     */
     public function updateFieldLabels(&$labels): void
     {
         $labels['Geocoding_MapDisplayService']      = _t(__CLASS__ . '.MAP_DISPLAY_SERVICE', 'Map display service');
@@ -71,6 +76,11 @@ class GeocodingConfig extends Extension
         $labels['Geocoding_RouteServices']          = _t(__CLASS__ . '.ROUTE_SERVICES', 'Routing services');
     }
 
+    /**
+     * Adds the geocoding tab with the service assignments to the site settings.
+     *
+     * @param FieldList $fields
+     */
     public function updateCMSFields(FieldList $fields): void
     {
         /** @var Tab $geocodingTab */

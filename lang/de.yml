@@ -15,6 +15,9 @@ de:
     REGION: 'Bundesland'
     COUNTRY_CODE: 'Land'
     SUMMARY: 'Ganze Adresse'
+    GEO_COORDINATES: 'Geokoordinaten'
+    LATITUDE: 'Breitengrad'
+    LONGITUDE: 'Längengrad'
 
   Clesson\Silverstripe\Geocoding\Models\AddressType:
     PLURALNAME: 'Adressarten'
@@ -38,11 +41,6 @@ de:
     REVERSE_GEOCODE_SERVICES_DESCRIPTION: 'Ermittelt aus geografischen Koordinaten (Breiten-/Längengrad) lesbare Adressen. Dienste werden in der Reihenfolge verarbeitet (ziehen zum Sortieren) — der erste mit verfügbarem Kontingent wird verwendet.'
     ROUTE_SERVICES_DESCRIPTION: 'Berechnet Routen, Entfernungen und Fahrtzeiten zwischen Orten. Dienste werden in der Reihenfolge verarbeitet (ziehen zum Sortieren) — der erste mit verfügbarem Kontingent wird verwendet.'
 
-  Clesson\Silverstripe\Geocoding\Extensions\AddressExtension:
-    GEO_COORDINATES: 'Geokoordinaten'
-    LATITUDE: 'Breitengrad'
-    LONGITUDE: 'Längengrad'
-
   Clesson\Silverstripe\Geocoding\Forms\GeoCoordinateField:
     LATITUDE: 'Breitengrad'
     LONGITUDE: 'Längengrad'
@@ -59,7 +57,7 @@ de:
     CLEAR: 'Adresse entfernen'
     ACCEPT: 'Übernehmen'
     CANCEL: 'Abbrechen'
-    MAP_HINT: 'Doppelklick auf die Karte, um einen Marker zu setzen, dann „Übernehmen" klicken.'
+    MAP_HINT: 'Doppelklick auf die Karte, um einen Marker zu setzen, dann „Übernehmen“ klicken.'
     NO_PROVIDER: 'Kein Kartenanbieter konfiguriert.'
     ADDRESS_LOCKED: 'Adresse ausgewählt'
 
@@ -88,6 +86,7 @@ de:
     SINGULARNAME: 'Google-Dienst'
     PLURALNAME: 'Google-Dienste'
     API_KEY: 'API-Schlüssel'
+    API_KEY_DESCRIPTION: 'Ihr Google-Maps-API-Schlüssel. Die Geocoding API und die Directions API müssen aktiviert sein.'
     API_KEY_STORED: 'Es ist bereits ein Schlüssel hinterlegt. Lassen Sie dieses Feld leer, um den vorhandenen Schlüssel beizubehalten.'
     TEST_NO_KEY: 'Kein API-Schlüssel konfiguriert.'
     TEST_SUCCESS: 'API-Schlüssel ist gültig. Verbindung erfolgreich.'
@@ -109,16 +108,22 @@ de:
     TEST_ERROR: 'Verbindungsfehler: {error}'
 
   Clesson\Silverstripe\Geocoding\Models\SiteConfigGeocodeService:
+    SINGULARNAME: 'Zuordnung Geokodierungsdienst'
+    PLURALNAME: 'Zuordnungen Geokodierungsdienste'
     QUOTA: 'Kontingent (Aufrufe pro Tag)'
     SORT: 'Priorität'
     GEOCODING_SERVICE: 'Dienst'
 
   Clesson\Silverstripe\Geocoding\Models\SiteConfigReverseGeocodeService:
+    SINGULARNAME: 'Zuordnung Dienst für umgekehrte Geokodierung'
+    PLURALNAME: 'Zuordnungen Dienste für umgekehrte Geokodierung'
     QUOTA: 'Kontingent (Aufrufe pro Tag)'
     SORT: 'Priorität'
     GEOCODING_SERVICE: 'Dienst'
 
   Clesson\Silverstripe\Geocoding\Models\SiteConfigRouteService:
+    SINGULARNAME: 'Zuordnung Routing-Dienst'
+    PLURALNAME: 'Zuordnungen Routing-Dienste'
     QUOTA: 'Kontingent (Aufrufe pro Tag)'
     SORT: 'Priorität'
     GEOCODING_SERVICE: 'Dienst'
@@ -140,6 +145,8 @@ de:
     SHOW_SCALE_CONTROL: 'Maßstabsleiste anzeigen'
 
   Clesson\Silverstripe\Geocoding\Models\ElementMapViewAddress:
+    SINGULARNAME: 'Kartenadresse'
+    PLURALNAME: 'Kartenadressen'
     INFO_WINDOW_TEXT: 'Infofenster-Text'
     ACTIVE: 'Aktiv'
     SHOW_MARKER: 'Marker anzeigen'

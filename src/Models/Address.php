@@ -20,6 +20,7 @@ use SilverStripe\Forms\FieldList;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\i18n\i18n;
 use SilverStripe\ORM\DataObject;
+use SilverStripe\Security\Member;
 use Throwable;
 use Psr\Log\LoggerInterface;
 
@@ -290,7 +291,7 @@ class Address extends DataObject
      *
      * Geocoding is triggered when:
      * - at least AddressLine1 and City are filled in, AND
-     * - the record is new (first write), OR
+     * - the coordinates are still missing, OR
      * - at least one of the relevant address fields (AddressLine1, City,
      *   PostalCode, CountryCode) has changed compared to the previous version.
      *
@@ -308,20 +309,7 @@ class Address extends DataObject
             return;
         }
 
-        $shouldGeocode = false;
-
-        if ($this->Version <= 1) {
-            $shouldGeocode = true;
-        } else {
-            foreach (self::GEOCODING_FIELDS as $field) {
-                if ($this->isChanged($field)) {
-                    $shouldGeocode = true;
-                    break;
-                }
-            }
-        }
-
-        if (!$shouldGeocode) {
+        if (!$this->needsGeocoding()) {
             return;
         }
 
@@ -352,6 +340,73 @@ class Address extends DataObject
         $this->write();
 
         $this->isGeocodingWrite = false;
+    }
+
+    /**
+     * Returns whether the coordinates are missing or belong to an older version of the address.
+     *
+     * Every request counts against the quota of the geocoding service, so unrelated changes must not trigger one.
+     *
+     * @return bool
+     */
+    private function needsGeocoding(): bool
+    {
+        if (!(float) $this->GeoCoordinatesLatitude && !(float) $this->GeoCoordinatesLongitude) {
+            return true;
+        }
+
+        foreach (self::GEOCODING_FIELDS as $field) {
+            if ($this->isChanged($field, DataObject::CHANGE_VALUE)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Only administrators may view addresses by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canView($member = null): bool
+    {
+        return (bool)parent::canView($member);
+    }
+
+    /**
+     * Only administrators may edit addresses by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canEdit($member = null): bool
+    {
+        return (bool)parent::canEdit($member);
+    }
+
+    /**
+     * Only administrators may create addresses by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @param array $context
+     * @return bool
+     */
+    public function canCreate($member = null, $context = []): bool
+    {
+        return (bool)parent::canCreate($member, $context);
+    }
+
+    /**
+     * Only administrators may delete addresses by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canDelete($member = null): bool
+    {
+        return (bool)parent::canDelete($member);
     }
 
     /**

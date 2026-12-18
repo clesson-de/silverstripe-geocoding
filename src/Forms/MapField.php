@@ -558,7 +558,7 @@ class MapField extends FormField
             'LabelRemoveMarker'      => _t('Clesson\\Silverstripe\\Geocoding\\Forms\\MapField.REMOVE_MARKER', 'Remove marker'),
             'LabelFullscreen'        => _t('Clesson\\Silverstripe\\Geocoding\\Forms\\MapField.FULLSCREEN', 'Fullscreen'),
             'LabelExitFullscreen'    => _t('Clesson\\Silverstripe\\Geocoding\\Forms\\MapField.EXIT_FULLSCREEN', 'Exit fullscreen'),
-            'LabelLayer'             => _t('Clesson\\Silverstripe\\Geocoding\\Forms\\MapField.LAYER', 'Layer'),
+            'LabelLayer'             => _t('Clesson\\Silverstripe\\Geocoding\\Forms\\MapField.LAYER', 'Map layer'),
         ];
     }
 

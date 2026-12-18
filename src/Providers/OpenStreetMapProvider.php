@@ -51,12 +51,6 @@ class OpenStreetMapProvider implements MapProviderInterface
         return $service instanceof OpenStreetMapService;
     }
 
-    /**
-     * Returns configuration data needed for JavaScript initialization.
-     *
-     * @param GeocodingService $service
-     * @return array
-     */
     /** Tile URL definitions per layer key. */
     private const TILE_URLS = [
         'osm'    => 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -64,6 +58,12 @@ class OpenStreetMapProvider implements MapProviderInterface
         'cyclosm'=> 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
     ];
 
+    /**
+     * Returns configuration data needed for JavaScript initialization.
+     *
+     * @param GeocodingService $service
+     * @return array
+     */
     public function getConfig(GeocodingService $service): array
     {
         if (!$service instanceof OpenStreetMapService) {

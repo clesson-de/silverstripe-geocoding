@@ -151,7 +151,7 @@ class ElementMapView extends BaseElement
         $labels['Zoom']                  = _t(__CLASS__ . '.ZOOM', 'Zoom level');
         $labels['MapHeight']             = _t(__CLASS__ . '.MAP_HEIGHT', 'Map height (px)');
         $labels['MapAddresses']          = _t(__CLASS__ . '.MAP_ADDRESSES', 'Addresses');
-        $labels['CenterAddress']         = _t(__CLASS__ . '.CENTER_ADDRESS', 'Center address');
+        $labels['CenterAddress']         = _t(__CLASS__ . '.CENTER_ADDRESS', 'Map center');
         $labels['ShowZoomControl']       = _t(__CLASS__ . '.SHOW_ZOOM_CONTROL', 'Show zoom control');
         $labels['ShowFullscreenControl'] = _t(__CLASS__ . '.SHOW_FULLSCREEN_CONTROL', 'Show fullscreen control');
         $labels['ShowScaleControl']      = _t(__CLASS__ . '.SHOW_SCALE_CONTROL', 'Show scale control');

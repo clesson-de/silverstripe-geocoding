@@ -10,6 +10,7 @@ use SilverStripe\Forms\Form;
 use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\DB;
+use SilverStripe\Security\Member;
 use SilverStripe\View\Parsers\URLSegmentFilter;
 
 /**
@@ -111,7 +112,7 @@ class AddressType extends DataObject
             ));
         }
 
-        $filteredUkey = static::normalize_ukey($this->Ukey);
+        $filteredUkey = static::normalize_ukey((string)$this->Ukey);
 
         if ($filteredUkey === '') {
             $result->addError(_t(
@@ -139,7 +140,7 @@ class AddressType extends DataObject
     public function onBeforeWrite(): void
     {
         parent::onBeforeWrite();
-        $this->Ukey = static::normalize_ukey($this->Ukey);
+        $this->Ukey = static::normalize_ukey((string)$this->Ukey);
     }
 
     /**
@@ -158,7 +159,7 @@ class AddressType extends DataObject
         $defaultRecords = $this->config()->get('default_tags');
 
         foreach ($defaultRecords as $ukey => $name) {
-            $ukey = static::normalize_ukey($ukey);
+            $ukey = static::normalize_ukey((string)$ukey);
             $tag = static::get_by_ukey($ukey);
 
             if ($tag) {
@@ -178,6 +179,51 @@ class AddressType extends DataObject
             $tag->write();
             DB::alteration_message('AddressType ' . $tag->Ukey . ' created', 'created');
         }
+    }
+
+    /**
+     * Only administrators may view address types by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canView($member = null): bool
+    {
+        return (bool)parent::canView($member);
+    }
+
+    /**
+     * Only administrators may edit address types by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canEdit($member = null): bool
+    {
+        return (bool)parent::canEdit($member);
+    }
+
+    /**
+     * Only administrators may create address types by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @param array $context
+     * @return bool
+     */
+    public function canCreate($member = null, $context = []): bool
+    {
+        return (bool)parent::canCreate($member, $context);
+    }
+
+    /**
+     * Only administrators may delete address types by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canDelete($member = null): bool
+    {
+        return (bool)parent::canDelete($member);
     }
 
     /**

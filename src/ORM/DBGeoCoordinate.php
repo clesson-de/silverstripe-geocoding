@@ -6,7 +6,6 @@ namespace Clesson\Silverstripe\Geocoding\ORM;
 
 use Clesson\Silverstripe\Geocoding\Forms\GeoCoordinateField;
 use Clesson\Silverstripe\Geocoding\Helpers\MapThumbnailHelper;
-use SilverStripe\Forms\FormField;
 use SilverStripe\ORM\FieldType\DBComposite;
 
 /**

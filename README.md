@@ -11,7 +11,7 @@ Geocoding, reverse geocoding and routing for Silverstripe CMS 6.1, backed by **O
 - **`Address` model** — standalone address records with international formatting via `commerceguys/addressing`
 - **`AddressType` model** — configurable address type taxonomy (e.g. invoice address, delivery address)
 - **Region dropdown API** — AJAX endpoint for dynamic region/state dropdowns based on the selected country
-- **Automatic geocoding** — `Address` records are geocoded automatically after each write (via `AddressExtension`)
+- **Automatic geocoding** — `Address` records are geocoded automatically after each write
 - **SiteConfig tab** — manage geocoding service records directly from the CMS Settings panel
 - **Grouped configuration** — map display, routing, reverse geocoding and geocoding
   each have a separate rounded card with a heading, description and existing
@@ -57,7 +57,7 @@ This module provides two standalone models for address management that can be us
 
 Represents a physical address. Fields: `Name`, `AddressLine1`, `AddressLine2`, `PostalCode`, `City`, `Region`, `CountryCode`.
 
-A formatted `Summary` string (localised using `commerceguys/addressing`) is generated automatically `onBeforeWrite`. An interactive map field showing the geocoded coordinates is added via `AddressExtension`.
+A formatted `Summary` string (localised using `commerceguys/addressing`) is generated automatically `onBeforeWrite`. An interactive map field showing the geocoded coordinates is part of the edit form.
 
 ### `AddressType`
 
@@ -369,22 +369,15 @@ $myRecord->write();
 
 ---
 
-### Using the service classes in code
+### Using the service models in code
 
-Retrieve a configured service record and instantiate the matching service class:
+The lookup methods are part of the service records. Load an active record and call them directly:
 
 ```php
-use Clesson\Geocoding\Constants\GeocodingServiceType;
-use Clesson\Geocoding\Models\GeocodingService;
-use Clesson\Geocoding\Services\OpenStreetMapGeocodingService;
-use Clesson\Geocoding\Services\GoogleGeocodingService;
+use Clesson\Silverstripe\Geocoding\Models\OpenStreetMapService;
 
 // Load the first active OpenStreetMap service
-$serviceRecord = GeocodingService::get()
-    ->filter(['ServiceType' => GeocodingServiceType::OPEN_STREET_MAP, 'Active' => true])
-    ->first();
-
-$service = new OpenStreetMapGeocodingService($serviceRecord);
+$service = OpenStreetMapService::get()->filter('Active', true)->first();
 ```
 
 #### Geocoding (address → coordinates)

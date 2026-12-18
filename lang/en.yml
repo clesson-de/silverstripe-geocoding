@@ -15,6 +15,9 @@ en:
     REGION: 'Region'
     COUNTRY_CODE: 'Country'
     SUMMARY: 'Full address'
+    GEO_COORDINATES: 'Geo coordinates'
+    LATITUDE: 'Latitude'
+    LONGITUDE: 'Longitude'
 
   Clesson\Silverstripe\Geocoding\Models\AddressType:
     PLURALNAME: 'Address types'
@@ -37,11 +40,6 @@ en:
     GEOCODE_SERVICES_DESCRIPTION: 'Convert street addresses into geographic coordinates (latitude/longitude). Services are processed in order (drag to reorder) — the first with available quota is used.'
     REVERSE_GEOCODE_SERVICES_DESCRIPTION: 'Resolve geographic coordinates (latitude/longitude) back into human-readable addresses. Services are processed in order (drag to reorder) — the first with available quota is used.'
     ROUTE_SERVICES_DESCRIPTION: 'Calculate routes, distances and travel times between locations. Services are processed in order (drag to reorder) — the first with available quota is used.'
-
-  Clesson\Silverstripe\Geocoding\Extensions\AddressExtension:
-    GEO_COORDINATES: 'Geo coordinates'
-    LATITUDE: 'Latitude'
-    LONGITUDE: 'Longitude'
 
   Clesson\Silverstripe\Geocoding\Forms\GeoCoordinateField:
     LATITUDE: 'Latitude'
@@ -110,16 +108,22 @@ en:
     TEST_ERROR: 'Connection error: {error}'
 
   Clesson\Silverstripe\Geocoding\Models\SiteConfigGeocodeService:
+    SINGULARNAME: 'Geocoding service assignment'
+    PLURALNAME: 'Geocoding service assignments'
     QUOTA: 'Quota (calls per day)'
     SORT: 'Priority'
     GEOCODING_SERVICE: 'Service'
 
   Clesson\Silverstripe\Geocoding\Models\SiteConfigReverseGeocodeService:
+    SINGULARNAME: 'Reverse geocoding service assignment'
+    PLURALNAME: 'Reverse geocoding service assignments'
     QUOTA: 'Quota (calls per day)'
     SORT: 'Priority'
     GEOCODING_SERVICE: 'Service'
 
   Clesson\Silverstripe\Geocoding\Models\SiteConfigRouteService:
+    SINGULARNAME: 'Routing service assignment'
+    PLURALNAME: 'Routing service assignments'
     QUOTA: 'Quota (calls per day)'
     SORT: 'Priority'
     GEOCODING_SERVICE: 'Service'
@@ -141,6 +145,8 @@ en:
     SHOW_SCALE_CONTROL: 'Show scale control'
 
   Clesson\Silverstripe\Geocoding\Models\ElementMapViewAddress:
+    SINGULARNAME: 'Map address'
+    PLURALNAME: 'Map addresses'
     INFO_WINDOW_TEXT: 'Info window text'
     ACTIVE: 'Active'
     SHOW_MARKER: 'Show marker'
