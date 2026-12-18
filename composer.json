@@ -2,8 +2,17 @@
     "name": "clesson-de/silverstripe-geocoding",
     "description": "Geocoding, reverse geocoding and routing for Silverstripe CMS, backed by OpenStreetMap (Nominatim/OSRM) and Google Maps.",
     "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "cms",
+        "geocoding",
+        "maps",
+        "routing",
+        "openstreetmap",
+        "google-maps"
+    ],
+    "homepage": "https://github.com/clesson-de/silverstripe-geocoding",
     "license": "BSD-3-Clause",
-    "keywords": ["silverstripe", "geocoding", "maps", "routing"],
     "authors": [
         {
             "name": "Kai Feldmaier",
@@ -11,6 +20,11 @@
             "homepage": "https://clesson.de"
         }
     ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-geocoding/issues",
+        "source": "https://github.com/clesson-de/silverstripe-geocoding",
+        "docs": "https://github.com/clesson-de/silverstripe-geocoding/tree/main/docs"
+    },
     "require": {
         "php": "^8.1",
         "ext-gd": "*",
@@ -22,18 +36,6 @@
         "symbiote/silverstripe-gridfieldextensions": "^5",
         "dnadesign/silverstripe-elemental": "^6"
     },
-    "autoload": {
-        "psr-4": {
-            "Clesson\\Silverstripe\\Geocoding\\": "src/"
-        }
-    },
-    "extra": {
-        "expose": [
-            "client/admin/dist"
-        ]
-    },
-    "prefer-stable": true,
-    "minimum-stability": "dev",
     "require-dev": {
         "clesson-de/silverstripe-codeguard": "^0.0.3",
         "phpunit/phpunit": "^11",
@@ -50,10 +52,22 @@
             "url": "https://github.com/clesson-de/silverstripe-json-ld"
         }
     ],
+    "autoload": {
+        "psr-4": {
+            "Clesson\\Silverstripe\\Geocoding\\": "src/"
+        }
+    },
+    "extra": {
+        "expose": [
+            "client/admin/dist"
+        ]
+    },
     "config": {
         "allow-plugins": {
             "composer/installers": true,
             "silverstripe/vendor-plugin": true
         }
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
